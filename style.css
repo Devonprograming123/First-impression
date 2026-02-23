@@ -1,0 +1,82 @@
+body {
+    background-color: #444 !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; 
+    margin: 0;
+    font-family: sans-serif;
+}
+
+/* 1. ප්‍රධාන කාඩ් එක */
+.main {
+    background-color: rgb(244, 244, 244);
+    width: 300px;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    position: relative; /* Animation එක ඇතුළේ තියාගන්න */
+    overflow: hidden;    
+}
+
+/* 2. පසුබිමේ වැටෙන කෝඩ් එක */
+.code-bg {
+    position: absolute;
+    top: 0;
+    color: rgba(10, 214, 50, 0.332); 
+    font-size: 20px;
+    font-family: monospace;
+    z-index: 0; /* යටම ලේයර් එක */
+    animation: fall 4s linear infinite;
+    white-space: nowrap;
+    width: 100%;
+    white-space: nowrap;
+}
+
+/* 3. ප්‍රොෆයිල් පින්තූරය */
+.profile-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    z-index: 1; /* ඇනිමේෂන් එකට උඩින් පින්තූරය */
+    border: 4px solid white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 4. බට්න් එක */
+button {
+    width: 150px;
+    padding: 12px;
+    border-radius: 25px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+    z-index: 0.2;
+}
+
+button:hover {
+    background-color: #0056b3;
+    transform: scale(1.1); /* බට්න් එක පොඩ්ඩක් ලොකු වෙනවා */
+}
+
+/* 5. ඇනිමේෂන් එක */
+@keyframes fall {
+    0% { transform: translateY(-100%); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(400%); opacity: 0; }
+}
+
+@keyframes fall {
+    0% { transform: translateY(-100%); opacity: 0; } /* උඩින් පටන් ගනී */
+    50% { opacity: 1; }
+    100% { transform: translateY(300%); opacity: 0; } /* පල්ලෙහාට යයි */
+}
